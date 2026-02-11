@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Website{% endblock %}</title>
+    <style>
+        /* Base styles */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1c1c1e; /* deep dark background */
+            color: #e0e0e0;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(90deg, #0f2027, #203a43, #2c5364); /* dark blue gradient */
+            padding: 18px 0;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .navbar a {
+            margin: 0 25px;
+            text-decoration: none;
+            color: #a0e7ff; /* light neon blue */
+            font-weight: 600;
+            font-size: 18px;
+            position: relative;
+            padding: 6px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Neon underline effect on hover */
+        .navbar a::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 3px;
+            background: #00ffd5; /* neon teal accent */
+            transition: width 0.3s ease;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        .navbar a.active {
+            color: #00ffd5; /* neon accent for active link */
+        }
+
+        /* Content area */
+        .content {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #2c2c2e; /* dark gray container */
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .navbar a {
+                margin: 12px 0;
+                font-size: 16px;
+            }
+
+            .content {
+                margin: 25px 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="{% url 'homepage' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="{% url 'about' %}" class="{% if request.path == '/about/' %}active{% endif %}">About</a>
+        <a href="{% url 'contact' %}" class="{% if request.path == '/contact/' %}active{% endif %}">Contact</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>
